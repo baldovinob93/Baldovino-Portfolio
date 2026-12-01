@@ -222,12 +222,25 @@ function caseStudy(project) {
     !isNib && button('Ver proyecto', '#paso-01'),
     button('Ver código', safeUrl(project.githubUrl), 'outline', 'github')
   );
+  const caseSection = (section, index, stagger = null) => `<section class="case-section ${index % 2 ? 'case-section--reverse' : ''} ${!section.media.length ? 'case-section--closing' : ''}" id="paso-${section.number}"${stagger === null ? '' : ` style="--i:${stagger}"`}><div class="shell case-grid"><div class="case-copy reveal"><span class="case-number">${section.number}</span><p class="eyebrow">${esc(section.label)}</p><h2>${esc(section.title)}</h2><p>${esc(section.description)}</p>${index === project.sections.length - 1 ? `${tags(project.stack)}${projectActions(project)}` : ''}</div>${caseMedia(section)}</div></section>`;
+  // La primera etapa queda siempre visible; el resto asoma difuminado y se despliega con un botón.
+  const [firstSection, ...moreSections] = project.sections;
+  const preview = moreSections.slice(0, 3);
+  const extra = moreSections.length - preview.length;
+  const stack = `<span class="case-toggle__stack" aria-hidden="true">${preview.map(section => `<span>${esc(section.number)}</span>`).join('')}${extra > 0 ? `<span>+${extra}</span>` : ''}</span>`;
+  const caseMore = moreSections.length ? `
+    <div class="case-more" id="case-more"><div class="case-more__inner">
+      ${moreSections.map((section, i) => caseSection(section, i + 1, Math.min(i, 3))).join('')}
+      <div class="case-toggle-row case-toggle-row--end shell"><button class="case-toggle case-toggle--collapse" type="button" aria-controls="case-more" aria-expanded="true"><span class="case-toggle__text"><strong>Ocultar el recorrido</strong></span><span class="case-toggle__icon" aria-hidden="true">${icon('down', 18)}</span></button></div>
+    </div></div>
+    <div class="case-toggle-row case-toggle-row--start shell"><button class="case-toggle case-toggle--expand" type="button" aria-expanded="false" aria-controls="case-more">${stack}<span class="case-toggle__text"><strong>Ver el recorrido completo</strong><small>${esc(preview.map(section => section.label).join(' · '))}${extra > 0 ? ` y ${extra} más` : ''}</small></span><span class="case-toggle__icon" aria-hidden="true">${icon('down', 18)}</span></button></div>` : '';
   const content = `
     <section class="hero hero--case">
       ${heroMedia()}
       <div class="shell hero__inner"><div class="hero__copy"><a class="back-link" href="${route()}#proyectos">← Volver a proyectos</a><p class="eyebrow hero__eyebrow">${isNib ? 'E-COMMERCE DE INDUMENTARIA' : esc(project.eyebrow || 'PROYECTO')}</p><h1 class="hero__title">${caseTitle}</h1><p class="lead hero__lead">${esc(heroDescription)}</p>${heroActions}</div></div>
     </section>
-    ${project.sections.map((section, index) => `<section class="case-section ${index % 2 ? 'case-section--reverse' : ''} ${!section.media.length ? 'case-section--closing' : ''}" id="paso-${section.number}"><div class="shell case-grid"><div class="case-copy reveal"><span class="case-number">${section.number}</span><p class="eyebrow">${esc(section.label)}</p><h2>${esc(section.title)}</h2><p>${esc(section.description)}</p>${index === project.sections.length - 1 ? `${tags(project.stack)}${projectActions(project)}` : ''}</div>${caseMedia(section)}</div></section>`).join('')}
+    ${firstSection ? caseSection(firstSection, 0) : ''}
+    ${caseMore}
     ${finalCta(true)}`;
   return page({ title: `${project.name} | Caso de estudio · Baldovino`, description: project.summary, content, currentPath: `projects/${project.slug}/`, ogImage: project.hero.desktop });
 }

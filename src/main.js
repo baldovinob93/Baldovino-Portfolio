@@ -126,3 +126,59 @@ document.querySelectorAll('.copy-btn').forEach(buttonEl => buttonEl.addEventList
     buttonEl.classList.remove('is-done');
   }, 2000);
 }));
+
+// Caso de estudio: el resto de las etapas asoma difuminado debajo de la primera.
+// "Ver el recorrido completo" lo despliega y desaparece; al final queda
+// "Ocultar el recorrido" para volver a plegarlo.
+const caseMore = document.getElementById('case-more');
+const expandBtn = document.querySelector('.case-toggle--expand');
+const collapseBtn = document.querySelector('.case-toggle--collapse');
+if (caseMore && expandBtn && collapseBtn) {
+  const startRow = expandBtn.closest('.case-toggle-row');
+  // Animación pedida explícitamente y disparada por el usuario: se mantiene
+  // aunque el sistema tenga activado reducir movimiento.
+  const duration = 900;
+  const peek = () => parseFloat(getComputedStyle(caseMore).getPropertyValue('--peek')) || 220;
+  let timer;
+
+  // Anima la altura entre dos valores y deja "auto" al terminar de abrir.
+  const animateHeight = (from, to, done) => {
+    clearTimeout(timer);
+    caseMore.style.height = `${from}px`;
+    caseMore.getBoundingClientRect();
+    caseMore.style.height = `${to}px`;
+    timer = setTimeout(done, duration);
+  };
+
+  const open = () => {
+    caseMore.inert = false;
+    caseMore.classList.add('is-open', 'is-opening');
+    expandBtn.setAttribute('aria-expanded', 'true');
+    startRow.classList.add('is-gone');
+    setTimeout(() => { startRow.hidden = true; }, 350);
+    animateHeight(caseMore.offsetHeight, caseMore.scrollHeight, () => {
+      caseMore.style.height = 'auto';
+      caseMore.classList.remove('is-opening');
+    });
+    // El foco pasa al contenido desplegado para quien navega con teclado.
+    caseMore.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    const top = caseMore.getBoundingClientRect().top + scrollY - 140;
+    caseMore.classList.remove('is-open', 'is-opening');
+    expandBtn.setAttribute('aria-expanded', 'false');
+    animateHeight(caseMore.offsetHeight, peek(), () => { caseMore.inert = true; });
+    startRow.hidden = false;
+    startRow.getBoundingClientRect();
+    startRow.classList.remove('is-gone');
+    scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+    expandBtn.focus({ preventScroll: true });
+  };
+
+  caseMore.tabIndex = -1;
+  caseMore.inert = true;
+  caseMore.style.height = `${peek()}px`;
+  expandBtn.addEventListener('click', open);
+  collapseBtn.addEventListener('click', close);
+}
