@@ -85,7 +85,7 @@ function footer() {
   return `<footer class="footer"><div class="shell footer-grid${footerLinks ? '' : ' footer-grid--no-social'}"><div><a class="brand" href="${route()}"><span>Baldovino</span></a><p>${esc(site.role)}</p></div><nav aria-label="Navegación del pie"><a href="${route()}#inicio">Inicio</a><a href="${route()}#proyectos">Proyectos</a><a href="${route()}#servicios">Servicios</a><a href="${route()}#sobre-mi">Sobre mí</a><a href="${route()}#contacto">Contacto</a></nav>${footerLinks ? `<div class="footer-social">${footerLinks}</div>` : ''}</div><div class="shell footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> Baldovino</span></div></footer>`;
 }
 
-const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">';
+const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">';
 
 function page({ title, description, content, currentPath = '', onHome = false, ogImage }) {
   const canonical = origin ? `${origin}${route(currentPath)}` : '';
@@ -182,13 +182,13 @@ function homeContact() {
 function home() {
   const content = `
     <section class="hero" id="inicio">
-      <div class="hero__media" aria-hidden="true"><video class="hero__video" src="${asset('/assets/hero/setup-animado.mp4')}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video><div class="hero__shade"></div></div>
+      ${heroMedia()}
       <div class="shell hero__inner">
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow">Desarrollador Full Stack</p>
           <h1 class="hero__title">${splitWords('Construyendo soluciones web')} <em>${splitWords('reales.', 3)}</em></h1>
           <p class="lead hero__lead">Aplicaciones modernas, escalables y enfocadas en resolver problemas del mundo real.</p>
-          ${buttonRow(button('Ver proyectos', '#proyectos'), button('Contactame', '#contacto', 'outline'))}
+          ${buttonRow(button('Contactame', '#contacto', 'outline'))}
         </div>
       </div>
     </section>
@@ -209,12 +209,12 @@ function caseMedia(section) {
   return `<div class="case-media ${mobile && desktop ? 'case-media--duo' : mobile ? 'case-media--phone-only' : ''}">${desktop ? `<div class="case-screen">${image(desktop.src, desktop.alt)}</div>` : ''}${mobile ? `<div class="case-phone"><div class="case-phone__notch"></div>${image(mobile.src, mobile.alt)}</div>` : ''}</div>`;
 }
 
+// Video de fondo compartido por el hero de la home y el de los casos de estudio.
+const heroMedia = () => `<div class="hero__media" aria-hidden="true"><video class="hero__video" src="${asset('/assets/hero/setup-animado.mp4')}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video><div class="hero__shade"></div></div>`;
+
 function caseStudy(project) {
   const isNib = project.slug === 'nib-indumentary';
   const caseTitle = isNib ? '<span>N|B</span><span>Indumentary</span>' : esc(project.name);
-  const heroBadges = project.heroStack
-    ? `<ul class="case-hero-badges" aria-label="Tecnologías principales">${project.heroStack.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
-    : tags(project.stack);
   const heroDescription = isNib
     ? 'E-commerce de indumentaria desarrollado con ASP.NET Core MVC, con una experiencia completa de compra y gestión.'
     : project.summary;
@@ -222,11 +222,11 @@ function caseStudy(project) {
     !isNib && button('Ver proyecto', '#paso-01'),
     button('Ver código', safeUrl(project.githubUrl), 'outline', 'github')
   );
-  const heroVisual = isNib ? '/assets/nib/nib-showcase.png' : project.hero.desktop;
-  const heroAlt = isNib ? 'N|B Indumentary en notebook y celular' : `${project.name}: vista principal`;
   const content = `
-    <section class="case-hero atmosphere"><div class="case-showcase">${image(heroVisual, heroAlt, 'hero-showcase__image', true)}</div><div class="shell case-hero-grid"><div class="case-hero-copy"><a class="back-link" href="${route()}#proyectos">← Volver a proyectos</a><p class="eyebrow">${isNib ? 'E-COMMERCE DE INDUMENTARIA' : esc(project.eyebrow || 'PROYECTO')}</p><h1>${caseTitle}</h1><p class="lead">${esc(heroDescription)}</p>${heroBadges}${heroActions}</div></div></section>
-    <nav class="case-nav" aria-label="Etapas del proyecto"><div class="shell case-nav__inner">${project.sections.map(section => `<a href="#paso-${section.number}"><span>${section.number}</span>${esc(section.label)}</a>`).join('')}</div></nav>
+    <section class="hero hero--case">
+      ${heroMedia()}
+      <div class="shell hero__inner"><div class="hero__copy"><a class="back-link" href="${route()}#proyectos">← Volver a proyectos</a><p class="eyebrow hero__eyebrow">${isNib ? 'E-COMMERCE DE INDUMENTARIA' : esc(project.eyebrow || 'PROYECTO')}</p><h1 class="hero__title">${caseTitle}</h1><p class="lead hero__lead">${esc(heroDescription)}</p>${heroActions}</div></div>
+    </section>
     ${project.sections.map((section, index) => `<section class="case-section ${index % 2 ? 'case-section--reverse' : ''} ${!section.media.length ? 'case-section--closing' : ''}" id="paso-${section.number}"><div class="shell case-grid"><div class="case-copy reveal"><span class="case-number">${section.number}</span><p class="eyebrow">${esc(section.label)}</p><h2>${esc(section.title)}</h2><p>${esc(section.description)}</p>${index === project.sections.length - 1 ? `${tags(project.stack)}${projectActions(project)}` : ''}</div>${caseMedia(section)}</div></section>`).join('')}
     ${finalCta(true)}`;
   return page({ title: `${project.name} | Caso de estudio · Baldovino`, description: project.summary, content, currentPath: `projects/${project.slug}/`, ogImage: project.hero.desktop });

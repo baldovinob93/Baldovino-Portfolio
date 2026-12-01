@@ -126,13 +126,3 @@ document.querySelectorAll('.copy-btn').forEach(buttonEl => buttonEl.addEventList
     buttonEl.classList.remove('is-done');
   }, 2000);
 }));
-
-const caseLinks =[...document.querySelectorAll('.case-nav a')];
-if (caseLinks.length && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    caseLinks.forEach(link => link.classList.toggle('is-active', link.hash === `#${visible.target.id}`));
-  }, { rootMargin: '-25% 0px -50% 0px', threshold: [0, .2, .5] });
-  document.querySelectorAll('.case-section').forEach(section => observer.observe(section));
-}
