@@ -1,6 +1,7 @@
 // Public content and optional links live here. Leave unknown URLs as null.
 export const site = {
   name: 'Baldovino',
+  fullName: 'Brian Baldovino',
   role: 'Desarrollador Full Stack .NET',
   description: 'Portfolio de desarrollo Full Stack .NET con proyectos web modernos, escalables y orientados a resolver problemas reales.',
   url: null,
@@ -22,6 +23,10 @@ export const projects = [
     mark: 'N|B',
     markCaption: 'INDUMENTARY',
     eyebrow: 'PROYECTO DESTACADO',
+    category: 'E-Commerce',
+    cardSummary: 'Tienda online de indumentaria con una experiencia completa de compra, pagos y administración.',
+    cardImage: `${nib}nib-showcase.png`,
+    highlights: ['Checkout con Mercado Pago', 'Seguimiento de pedidos', 'Panel de administración', 'Responsive desktop y mobile'],
     summary: 'E-commerce de indumentaria diseñado y desarrollado como una experiencia completa de compra y gestión.',
     description: 'Una tienda online responsive que integra catálogo, variantes, carrito, checkout, pagos, seguimiento de pedidos y administración desde una misma plataforma.',
     stack: ['ASP.NET Core MVC', 'Razor', 'Entity Framework Core', 'SQL Server', 'JavaScript', 'Bootstrap', 'Mercado Pago', 'Responsive'],
