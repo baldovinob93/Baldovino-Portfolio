@@ -896,9 +896,13 @@ a.button:hover {
     linear-gradient(180deg, rgba(3, 9, 22, .7) 0%, transparent 18%, transparent 70%, #050b19 100%);
 }
 
-.hero__inner {
+/* El texto del hero no usa el ancho centrado del sitio: va pegado al borde izquierdo */
+.shell.hero__inner {
   position: relative;
   z-index: 1;
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: clamp(18px, 3.2vw, 56px);
 }
 
 .hero__copy {
