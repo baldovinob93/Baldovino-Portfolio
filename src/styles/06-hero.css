@@ -60,32 +60,6 @@
   text-shadow: 0 2px 18px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .35);
 }
 
-.status-dot {
-  position: relative;
-  flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green);
-}
-
-.status-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--green);
-  animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite;
-}
-
-@keyframes ping {
-  75%, 100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
 .hero__eyebrow {
   color: rgba(124, 192, 255, .85);
 }

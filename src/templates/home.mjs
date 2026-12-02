@@ -1,5 +1,5 @@
 // Página de inicio.
-import { about, projects, services, site, stack, timeline } from '../data/projects.mjs';
+import { about, projects, services, site, stack } from '../data/projects.mjs';
 import { button, buttonRow, esc, gmailIcon, heroMedia, icon, image, mailto, projectUrl, safeUrl, sectionHead, splitWords, tags } from './core.mjs';
 import { page } from './layout.mjs';
 
@@ -7,7 +7,6 @@ const statusLabel = { completo: 'Proyecto completo', 'en-desarrollo': 'En desarr
 const cvButton = (kind = 'ghost') => (site.links.cv ? button('Descargar CV', site.links.cv, kind, 'download', ' download') : '');
 
 function hero() {
-  const stackLine = ['C#', 'ASP.NET Core', 'Entity Framework Core', 'SQL Server', 'JavaScript'];
   return `<section class="hero" id="inicio" aria-labelledby="hero-title">
       ${heroMedia()}
       <div class="shell hero__inner">
@@ -16,7 +15,6 @@ function hero() {
           <h1 class="hero__title" id="hero-title">${splitWords('Construyendo soluciones web')} <em>${splitWords('reales.', 3)}</em></h1>
           <p class="lead hero__lead">Desarrollo aplicaciones web completas con C#, ASP.NET Core y SQL Server: tiendas online, paneles de gestión e integraciones de pago, desde la base de datos hasta la interfaz.</p>
           ${buttonRow(button('Ver proyectos', '#proyectos'), button('Contactame', '#contacto', 'outline'), cvButton())}
-          <ul class="hero__stack" aria-label="Tecnologías principales">${stackLine.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
         </div>
       </div>    </section>`;
 }
@@ -36,7 +34,6 @@ function featureProject(project) {
           <div class="feature__facts">
             ${metrics ? `<dl class="metrics">${metrics}</dl>` : ''}
             ${highlights ? `<ul class="checklist">${highlights}</ul>` : ''}
-            ${tags(project.heroStack || project.stack)}
           </div>
         </div>
       </article>`;
@@ -78,10 +75,6 @@ function servicesSection() {
   return `<section class="section" id="servicios" aria-labelledby="servicios-title"><div class="shell">
       ${sectionHead({ num: '02', label: 'Servicios', id: 'servicios-title', title: 'Soluciones concretas<br>para tu <em>negocio.</em>', lead: 'Lo que puedo construir para vos, basado en proyectos que ya desarrollé y están documentados.' })}
       <ol class="services">${rows}</ol>
-      <div class="services__cta reveal">
-        <p>¿Tenés un proyecto o un proceso para mejorar?</p>
-        ${buttonRow(button('Contame tu idea', '#contacto'))}
-      </div>
     </div></section>`;
 }
 
@@ -103,16 +96,6 @@ function stackSection() {
 }
 
 function aboutSection() {
-  const principles = about.principles.map(([title, text], i) => `<li><span>0${i + 1}</span><div><strong>${esc(title)}</strong><p>${esc(text)}</p></div></li>`).join('');
-  const typeLabel = { experiencia: 'Experiencia', formacion: 'Formación', proyecto: 'Proyecto' };
-  const items = timeline.map((entry, i) => `<li class="timeline__item reveal" style="--d:${i * 90}ms">
-          <span class="timeline__dot" aria-hidden="true"></span>
-          <p class="timeline__meta"><span class="timeline__type">${typeLabel[entry.type] || ''}</span><time>${esc(entry.period)}</time></p>
-          <h3>${esc(entry.title)}</h3>
-          <p class="timeline__place">${esc(entry.place)}</p>
-          <p>${esc(entry.description)}</p>
-        </li>`).join('');
-  const initials = site.fullName.split(' ').map(part => part[0]).join('');
   return `<section class="section" id="sobre-mi" aria-labelledby="sobre-mi-title"><div class="shell">
       <div class="about">
         <div class="about__copy reveal">
@@ -122,16 +105,7 @@ function aboutSection() {
           ${about.paragraphs.map(text => `<p>${esc(text)}</p>`).join('')}
           ${buttonRow(button('LinkedIn', safeUrl(site.links.linkedin), 'outline', 'linkedin'), button('GitHub', safeUrl(site.links.github), 'outline', 'github'), cvButton('outline'))}
         </div>
-        <aside class="profile-card reveal" style="--d:120ms" aria-label="Cómo trabajo">
-          <div class="profile-card__head"><span class="avatar" aria-hidden="true">${esc(initials)}</span><div><strong>${esc(site.fullName)}</strong><small>${esc(site.role)}</small></div><span class="profile-card__status"><span class="status-dot"></span>Disponible</span></div>
-          <p class="profile-card__label">Cómo trabajo</p>
-          <ol class="steps">${principles}</ol>
-        </aside>
       </div>
-      ${items ? `<div class="journey">
-        <h3 class="journey__title reveal">Trayectoria</h3>
-        <ol class="timeline">${items}</ol>
-      </div>` : ''}
     </div></section>`;
 }
 
@@ -150,15 +124,25 @@ function contactSection() {
   ].filter(([, , href]) => href).map(([title, description, href, glyph]) =>
     `<a class="contact-link contact-link--${glyph}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"${glyph === 'gmail' ? ` data-mailto="${esc(email)}"` : ''} aria-label="${title}: ${esc(description)} (abre en otra pestaña)"><span class="contact-link__icon" aria-hidden="true">${glyph === 'gmail' ? gmailIcon : icon(glyph, 20)}</span><span class="contact-link__label"><strong>${esc(title)}</strong><small>${esc(description)}</small></span>${icon('arrow', 16)}</a>`
   ).join('');
-  return `<section class="contact" id="contacto" aria-labelledby="contacto-title"><div class="contact__bg" aria-hidden="true"></div><div class="shell contact__inner reveal">
-      <p class="eyebrow"><span class="eyebrow__num">05</span>Contacto</p>
-      <h2 class="contact__title" id="contacto-title">Hablemos.</h2>
+  return `<section class="contact" id="contacto" aria-label="Contacto"><div class="contact__bg" aria-hidden="true"></div><div class="shell contact__inner reveal">
       <p class="contact__lead">¿Tenés una idea, un proyecto o una oportunidad laboral? Elegí el canal que te quede más cómodo.</p>
       <div class="contact__links">${links}</div>
     </div></section>`;
 }
 
+// Bloque desplegable (mismo componente que el recorrido del caso de estudio):
+// asoma difuminado, se abre con el botón y al final queda "Ocultar".
+function expandable(id, inner, items) {
+  const numbers = items.map((_, i) => `<span>0${i + 1}</span>`).join('');
+  return `<div class="case-more" id="${id}"><div class="case-more__inner">
+      ${inner}
+      <div class="case-toggle-row case-toggle-row--end shell"><button class="case-toggle case-toggle--collapse" type="button" aria-controls="${id}" aria-expanded="true"><span class="case-toggle__text"><strong>Ocultar</strong></span><span class="case-toggle__icon" aria-hidden="true">${icon('down', 18)}</span></button></div>
+    </div></div>
+    <div class="case-toggle-row case-toggle-row--start shell"><button class="case-toggle case-toggle--expand" type="button" aria-expanded="false" aria-controls="${id}"><span class="case-toggle__stack" aria-hidden="true">${numbers}</span><span class="case-toggle__text"><strong>Explorar el portfolio</strong><small>${esc(items.join(' · '))}</small></span><span class="case-toggle__icon" aria-hidden="true">${icon('down', 18)}</span></button></div>`;
+}
+
 export function home() {
-  const content = [hero(), projectsSection(), servicesSection(), stackSection(), aboutSection(), contactSection()].join('\n');
+  const sections = [projectsSection(), servicesSection(), stackSection(), aboutSection()].join('\n');
+  const content = [hero(), expandable('home-more', sections, ['Proyectos', 'Servicios', 'Stack', 'Sobre mí']), contactSection()].join('\n');
   return page({ title: `${site.fullName} | Desarrollador Full Stack .NET`, description: site.description, content, onHome: true });
 }

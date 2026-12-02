@@ -50,7 +50,6 @@ function overview(project) {
           <div><dt>Estado</dt><dd>${project.status === 'completo' ? 'Completo' : 'En desarrollo'}</dd></div>
         </dl>
         ${metrics ? `<dl class="metrics metrics--case">${metrics}</dl>` : ''}
-        ${tags(project.heroStack || project.stack)}
       </div>
       <nav class="case-index reveal" aria-label="Contenido del caso de estudio">
         <p class="case-index__title">En esta página</p>

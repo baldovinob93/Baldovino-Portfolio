@@ -166,60 +166,79 @@ if (tabs.length) {
   });
 }
 
-/* ---------- Caso de estudio: recorrido desplegable ---------- */
-// El resto de las etapas asoma difuminado debajo de la primera. "Ver el recorrido
-// completo" lo despliega y desaparece; al final queda "Ocultar el recorrido".
-const caseMore = document.getElementById('case-more');
-const expandBtn = document.querySelector('.case-toggle--expand');
-const collapseBtn = document.querySelector('.case-toggle--collapse');
-if (caseMore && expandBtn && collapseBtn) {
+/* ---------- Bloques desplegables (home y recorrido del caso de estudio) ---------- */
+// El contenido asoma difuminado. El botón lo despliega y desaparece; al final queda
+// uno para volver a plegarlo. Animación disparada por el usuario: se mantiene aunque
+// el sistema pida menos movimiento.
+const collapsibles = new Map();
+document.querySelectorAll('.case-toggle--expand').forEach(expandBtn => {
+  const box = document.getElementById(expandBtn.getAttribute('aria-controls'));
+  const collapseBtn = box?.querySelector('.case-toggle--collapse');
+  if (!box || !collapseBtn) return;
   const startRow = expandBtn.closest('.case-toggle-row');
-  // Animación disparada por el usuario: se mantiene aunque el sistema pida menos movimiento.
   const duration = 900;
-  const peek = () => parseFloat(getComputedStyle(caseMore).getPropertyValue('--peek')) || 220;
+  const peek = () => parseFloat(getComputedStyle(box).getPropertyValue('--peek')) || 220;
   let timer;
   const animateHeight = (from, to, done) => {
     clearTimeout(timer);
-    caseMore.style.height = `${from}px`;
-    caseMore.getBoundingClientRect();
-    caseMore.style.height = `${to}px`;
+    box.style.height = `${from}px`;
+    box.getBoundingClientRect();
+    box.style.height = `${to}px`;
     timer = setTimeout(done, duration);
   };
-  const open = () => {
-    caseMore.inert = false;
-    caseMore.classList.add('is-open', 'is-opening');
+  const isOpen = () => box.classList.contains('is-open');
+  const open = (focus = true) => {
+    if (isOpen()) return;
+    box.inert = false;
+    box.classList.add('is-open', 'is-opening');
     expandBtn.setAttribute('aria-expanded', 'true');
     startRow.classList.add('is-gone');
     setTimeout(() => { startRow.hidden = true; }, 350);
-    animateHeight(caseMore.offsetHeight, caseMore.scrollHeight, () => {
-      caseMore.style.height = 'auto';
-      caseMore.classList.remove('is-opening');
+    animateHeight(box.offsetHeight, box.scrollHeight, () => {
+      box.style.height = 'auto';
+      box.classList.remove('is-opening');
     });
-    caseMore.focus({ preventScroll: true });
+    if (focus) box.focus({ preventScroll: true });
   };
   const close = () => {
-    const top = caseMore.getBoundingClientRect().top + scrollY - 140;
-    caseMore.classList.remove('is-open', 'is-opening');
+    const top = box.getBoundingClientRect().top + scrollY - 140;
+    box.classList.remove('is-open', 'is-opening');
     expandBtn.setAttribute('aria-expanded', 'false');
-    animateHeight(caseMore.offsetHeight, peek(), () => { caseMore.inert = true; });
+    animateHeight(box.offsetHeight, peek(), () => { box.inert = true; });
     startRow.hidden = false;
     startRow.getBoundingClientRect();
     startRow.classList.remove('is-gone');
     scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
     expandBtn.focus({ preventScroll: true });
   };
-  caseMore.tabIndex = -1;
-  caseMore.inert = true;
-  caseMore.style.height = `${peek()}px`;
-  expandBtn.addEventListener('click', open);
+  box.tabIndex = -1;
+  box.inert = true;
+  box.style.height = `${peek()}px`;
+  expandBtn.addEventListener('click', () => open());
   collapseBtn.addEventListener('click', close);
-  // Si alguien llega con un enlace a una etapa oculta (#paso-05), se despliega.
-  const target = location.hash && caseMore.querySelector(location.hash);
-  if (target) {
-    open();
-    setTimeout(() => target.scrollIntoView(), duration);
+  collapsibles.set(box, { open, isOpen, duration });
+});
+
+// Un enlace (menú, índice o #hash al cargar) que apunta a algo plegado primero lo abre.
+const revealTarget = (hash, smooth) => {
+  const target = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!target) return false;
+  const box = [...collapsibles.keys()].find(item => item.contains(target));
+  if (!box || collapsibles.get(box).isOpen()) return false;
+  const { open, duration } = collapsibles.get(box);
+  open(false);
+  setTimeout(() => target.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto' }), duration + 20);
+  return true;
+};
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href*="#"]');
+  if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+  if (revealTarget(link.hash, true)) {
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
   }
-}
+});
+revealTarget(location.hash, false);
 
 /* ---------- Visor de imágenes del caso de estudio ---------- */
 const lightbox = document.querySelector('.lightbox');

@@ -86,7 +86,6 @@ scripts/                Build, servidor de desarrollo y validaciones
 Todo se edita en `src/data/projects.mjs`. Las secciones sin datos no se publican:
 
 * **CV:** copiá el PDF a `public/cv/` y completá `site.links.cv` (por ejemplo `'/cv/brian-baldovino-cv.pdf'`). Aparece el botón "Descargar CV".
-* **Experiencia y formación:** sumá entradas a `timeline` con `type: 'experiencia'` o `'formacion'`.
 * **Tecnologías que estás aprendiendo:** completá `aprendiendo` en cada categoría de `stack`.
 * **Nuevo proyecto:** agregá un objeto a `projects` (el primero se muestra como destacado; `status` puede ser `'completo'` o `'en-desarrollo'`).
 

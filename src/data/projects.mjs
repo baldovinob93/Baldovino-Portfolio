@@ -26,33 +26,8 @@ export const about = {
   paragraphs: [
     'Me gusta trabajar el producto completo: modelar los datos en SQL Server, escribir la lógica en C# y cuidar que la interfaz sea simple de usar, tanto en una computadora como en un celular.',
     'En N|B Indumentary resolví de punta a punta una tienda online real: catálogo con variantes, control de stock, cobros con Mercado Pago, emails automáticos y un panel para administrar el negocio. Ese proyecto refleja cómo trabajo: entender la operación, resolver los casos difíciles y dejar código que se pueda mantener.'
-  ],
-  principles: [
-    ['Entender antes de programar', 'Empiezo por el problema y la operación real; recién después elijo la solución técnica.'],
-    ['Datos consistentes', 'Restricciones en la base, operaciones atómicas y validaciones en el servidor: la regla de negocio no depende de la interfaz.'],
-    ['Seguridad desde el diseño', 'Credenciales fuera del repositorio, contraseñas con hash, protección CSRF y webhooks firmados.']
   ]
 };
-
-// Trayectoria. Solo hitos verificables.
-// PENDIENTE: completar experiencia laboral y formación académica con datos reales.
-// Formato: { period: '2024 — 2025', title: 'Puesto o título', place: 'Empresa o institución', description: '...', type: 'experiencia' | 'formacion' | 'proyecto' }
-export const timeline = [
-  {
-    period: '2026',
-    title: 'N|B Indumentary',
-    place: 'Proyecto propio · Diseño y desarrollo full stack',
-    description: 'E-commerce completo en ASP.NET Core MVC y SQL Server: catálogo con variantes, checkout, Mercado Pago con webhooks firmados, emails transaccionales y panel administrativo.',
-    type: 'proyecto'
-  },
-  {
-    period: '2026',
-    title: 'Portfolio profesional',
-    place: 'Proyecto propio',
-    description: 'Sitio estático generado con Node.js, sin dependencias externas, con integración y despliegue continuos mediante GitHub Actions en GitHub Pages.',
-    type: 'proyecto'
-  }
-];
 
 // Stack por categorías. "uso" = lo que aparece en proyectos publicados.
 // PENDIENTE: completar "aprendiendo" solo con tecnologías que realmente estés estudiando.

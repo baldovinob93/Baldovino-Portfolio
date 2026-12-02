@@ -19,7 +19,7 @@ const socials = () => [
 ].filter(([, href]) => href);
 
 // Fuentes sin bloquear el render: se cargan como "print" y se activan al terminar.
-const fontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap';
+const fontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap';
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(fontsHref)}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${esc(fontsHref)}"></noscript>`;
 
 export function header(onHome = false) {
@@ -61,9 +61,7 @@ export function footer() {
       <div class="footer__col footer__social"><p class="footer__title">Redes</p>${social}</div>
     </div>
     <div class="shell footer__bottom">
-      <span>© ${year} ${esc(site.fullName)}</span>
-      <span class="footer__built">Sitio estático generado con Node.js y publicado en GitHub Pages</span>
-      <a class="footer__top" href="#top">Volver arriba ${icon('up', 15)}</a>
+      <span>© ${year} ${esc(site.fullName)}</span>      <a class="footer__top" href="#top">Volver arriba ${icon('up', 15)}</a>
     </div>
   </footer>`;
 }
