@@ -111,21 +111,13 @@ if (heroVideo) {
   ['pointerdown', 'touchstart', 'scroll'].forEach(type => addEventListener(type, keepPlaying, { once: true, passive: true }));
 }
 
-// Copiar el email al portapapeles.
-document.querySelectorAll('.copy-btn').forEach(buttonEl => buttonEl.addEventListener('click', async () => {
-  const label = buttonEl.querySelector('span');
-  try {
-    await navigator.clipboard.writeText(buttonEl.dataset.copy);
-    label.textContent = '¡Copiado!';
-  } catch {
-    label.textContent = 'Copialo a mano';
-  }
-  buttonEl.classList.add('is-done');
-  setTimeout(() => {
-    label.textContent = 'Copiar';
-    buttonEl.classList.remove('is-done');
-  }, 2000);
-}));
+// Gmail: en celulares (pantalla táctil) abre la app de correo con mailto:
+// en lugar de la versión web de Gmail.
+const emailLink = document.querySelector('.contact-link[data-mailto]');
+if (emailLink && matchMedia('(pointer: coarse)').matches) {
+  emailLink.href = emailLink.dataset.mailto;
+  emailLink.removeAttribute('target');
+}
 
 // Caso de estudio: el resto de las etapas asoma difuminado debajo de la primera.
 // "Ver el recorrido completo" lo despliega y desaparece; al final queda

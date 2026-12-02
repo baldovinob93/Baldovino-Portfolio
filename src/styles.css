@@ -24,7 +24,7 @@
   --cyan: #38d6ff;
   --green: #4ade80;
   --text-gradient: linear-gradient(100deg, #4aa8ff 0%, #6f7dff 50%, #9b6bff 100%);
-  --card-bg: linear-gradient(165deg, rgba(14, 30, 62, .72), rgba(6, 13, 29, .86));
+  --card-bg: linear-gradient(165deg, rgba(14, 30, 62, .3), rgba(6, 13, 29, .38));
   --font-display: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
   --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
@@ -288,6 +288,22 @@ a.button:hover {
   border-radius: 999px;
 }
 
+/* Marca de agua: túnel de neón animado (src/tunnel.js).
+   Fijo detrás de todo; tenue y desvanecido hacia los bordes para que no
+   compita con el texto. Se abre desde el centro a medida que se baja. */
+.tunnel-bg {
+  --reveal: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: calc(var(--reveal) * .2);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--reveal) * 38%), rgba(0, 0, 0, .35) calc(var(--reveal) * 62%), transparent calc(var(--reveal) * 92% + 8%));
+  mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--reveal) * 38%), rgba(0, 0, 0, .35) calc(var(--reveal) * 62%), transparent calc(var(--reveal) * 92% + 8%));
+}
+
 /* Header */
 
 .site-header {
@@ -396,15 +412,14 @@ a.button:hover {
   min-height: 345px;
   padding: 0;
   border-top: 1px solid rgba(86, 148, 240, .2);
-  background: radial-gradient(ellipse at 84% 64%, rgba(28, 94, 200, .3), transparent 38%), linear-gradient(110deg, #061528, #06152d 65%, #040d1c);
+  background: radial-gradient(ellipse at 84% 64%, rgba(28, 94, 200, .3), transparent 38%), linear-gradient(110deg, rgba(6, 21, 40, .3), rgba(6, 21, 45, .3) 65%, rgba(4, 13, 28, .3));
 }
 
 .final-cta .shell {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(290px, .68fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
   min-height: inherit;
 }
 
@@ -429,49 +444,6 @@ a.button:hover {
   margin-top: 25px;
 }
 
-.final-cta__art {
-  position: relative;
-  width: min(100%, 420px);
-  aspect-ratio: 1.1;
-  justify-self: end;
-  isolation: isolate;
-}
-
-.final-cta__planet {
-  position: absolute;
-  inset: 9% 16% 10% 13%;
-  border: 1px solid rgba(108, 176, 255, .6);
-  border-radius: 50%;
-  background: radial-gradient(circle at 27% 24%, rgba(102, 173, 255, .65), transparent 19%), radial-gradient(circle at 62% 62%, #123d8b, #071c41 48%, #020b1d 75%);
-  box-shadow: inset -23px -20px 42px rgba(0, 0, 0, .56), inset 8px 3px 25px rgba(80, 154, 255, .25), 0 0 42px rgba(32, 99, 235, .26);
-}
-
-.final-cta__orbit {
-  position: absolute;
-  inset: 25% 0 21%;
-  border: 1px solid rgba(56, 139, 255, .55);
-  border-radius: 50%;
-  transform: rotate(-23deg);
-  box-shadow: 0 0 19px rgba(38, 114, 239, .3);
-  z-index: -1;
-}
-
-.final-cta__planet span {
-  position: absolute;
-  top: 36%;
-  left: 31%;
-  display: grid;
-  place-items: center;
-  width: 45%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(117, 180, 255, .6);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(20, 67, 145, .82), rgba(5, 18, 43, .9));
-  box-shadow: 0 11px 33px rgba(1, 6, 16, .7), 0 0 18px rgba(39, 115, 247, .27);
-  color: #68b6ff;
-  font: 700 clamp(1.7rem, 3vw, 2.6rem)/1 monospace;
-}
-
 .case-final-cta {
   min-height: 315px;
 }
@@ -480,7 +452,7 @@ a.button:hover {
 .footer {
   padding: 47px 0 23px;
   border-top: 1px solid rgba(116, 162, 238, .13);
-  background: #020917;
+  background: rgba(2, 9, 23, .82);
 }
 
 .footer-grid {
@@ -544,7 +516,7 @@ a.button:hover {
 }
 
 .case-section:nth-of-type(even) {
-  background: radial-gradient(ellipse at 10% 50%, rgba(17, 62, 130, .17), transparent 43%), #061020;
+  background: radial-gradient(ellipse at 10% 50%, rgba(17, 62, 130, .17), transparent 43%), rgba(6, 16, 32, .55);
 }
 
 .case-grid {
@@ -660,7 +632,7 @@ a.button:hover {
 }
 
 .case-section--closing {
-  background: radial-gradient(ellipse at center, rgba(25, 75, 153, .25), transparent 64%), #050d1e;
+  background: radial-gradient(ellipse at center, rgba(25, 75, 153, .25), transparent 64%), rgba(5, 13, 30, .55);
 }
 
 .case-section--closing .case-grid {
@@ -951,7 +923,8 @@ a.button:hover {
   padding: clamp(26px, 3.6vw, 56px);
   border: 1px solid var(--border);
   border-radius: 30px;
-  background: var(--card-bg);
+  /* Más transparente que el resto de las tarjetas: deja ver el túnel de fondo */
+  background: linear-gradient(165deg, rgba(14, 30, 62, .12), rgba(6, 13, 29, .16));
   overflow: hidden;
 }
 
@@ -960,7 +933,7 @@ a.button:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle at 85% 15%, rgba(123, 92, 255, .22), transparent 45%), radial-gradient(circle at 70% 90%, rgba(40, 120, 255, .2), transparent 50%);
+  background: radial-gradient(circle at 85% 15%, rgba(123, 92, 255, .08), transparent 45%), radial-gradient(circle at 70% 90%, rgba(40, 120, 255, .07), transparent 50%);
 }
 
 .work-card::after {
@@ -1156,20 +1129,8 @@ a.button:hover {
   grid-column: span 2;
 }
 
-.bento-card__icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(120, 170, 255, .35);
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(47, 99, 255, .3), rgba(123, 92, 255, .18));
-  box-shadow: inset 0 1px rgba(255, 255, 255, .12), 0 10px 30px rgba(40, 100, 255, .18);
-  color: #9cc8ff;
-}
-
 .bento-card h3 {
-  margin: 22px 0 10px;
+  margin: 0 0 10px;
 }
 
 .bento-card p {
@@ -1187,7 +1148,7 @@ a.button:hover {
   margin-top: 30px;
   border: 1px solid rgba(120, 165, 240, .2);
   border-radius: 16px;
-  background: rgba(2, 7, 18, .75);
+  background: rgba(2, 7, 18, .4);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
   overflow: hidden;
 }
@@ -1483,67 +1444,27 @@ a.button:hover {
   font-size: 1.12rem;
 }
 
-.contact__email {
-  display: inline-flex;
+/* Tarjetas de contacto: se acomodan solas (5 en una fila en pantallas anchas,
+   3 + 2 en tablet, una debajo de otra en celulares) y siempre centradas. */
+.contact__links {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 6px 14px;
-  margin-top: 40px;
-  padding: 7px 7px 7px 24px;
-  border: 1px solid rgba(130, 175, 255, .3);
-  border-radius: 999px;
-  background: rgba(8, 19, 42, .65);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .06);
-  backdrop-filter: blur(12px);
-}
-
-.contact__email a {
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  font-weight: 500;
-}
-
-.contact__email a:hover {
-  color: var(--blue-pale);
-}
-
-.copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid rgba(140, 193, 255, .6);
-  border-radius: 999px;
-  background: var(--gradient);
-  color: white;
-  font-size: .85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.copy-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 28px rgba(42, 105, 245, .4);
-}
-
-.copy-btn.is-done {
-  background: linear-gradient(120deg, #16a34a, #22c55e);
-  border-color: rgba(134, 239, 172, .7);
-}
-
-.contact__links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   width: 100%;
-  max-width: 980px;
-  margin-top: 56px;
+  max-width: 1260px;
+  margin-top: 48px;
+}
+
+/* Donde no entran las 5 en una fila, se ordenan 3 + 2 en vez de 4 + 1 */
+@media (max-width: 1360px) {
+  .contact__links {
+    max-width: 760px;
+  }
 }
 
 .contact-link {
+  flex: 0 1 240px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1571,6 +1492,15 @@ a.button:hover {
   height: 40px;
   border-radius: 12px;
   background: linear-gradient(145deg, #2b7dff, #3448d8);
+}
+
+.contact-link--gmail .contact-link__icon {
+  background: #fff;
+}
+
+.contact-link--gmail .contact-link__icon svg {
+  width: 22px;
+  height: auto;
 }
 
 .contact-link--whatsapp .contact-link__icon {
@@ -1604,11 +1534,9 @@ a.button:hover {
 }
 
 .contact-link__label small {
-  overflow: hidden;
   color: var(--soft);
   font-size: .76rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .contact-link > svg {
@@ -1632,11 +1560,6 @@ a.button:hover {
   .bento-card--product {
     grid-column: 1 / -1;
     grid-row: auto;
-  }
-
-  .contact__links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 640px;
   }
 }
 
@@ -1698,13 +1621,8 @@ a.button:hover {
     display: none;
   }
 
-  .contact__email {
-    padding: 14px;
-    border-radius: 22px;
-  }
-
-  .contact__links {
-    grid-template-columns: 1fr;
+  .contact-link {
+    flex-basis: 100%;
   }
 }
 
@@ -2247,13 +2165,6 @@ html:not(.js) .case-toggle-row {
 
   .final-cta__copy {
     padding-block: 53px 14px;
-  }
-
-  .final-cta__art {
-    width: min(74%, 300px);
-    justify-self: center;
-    margin-top: -30px;
-    margin-bottom: 12px;
   }
 
   .footer {

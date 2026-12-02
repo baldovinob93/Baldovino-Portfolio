@@ -31,24 +31,15 @@ function icon(name, size = 18) {
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     whatsapp: '<path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.7 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.6.8c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.4.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.4-1.2.7-2 .7-1.6 0-3.7-1-5.3-2.6S7.1 10 7.3 8.8c.1-.4.3-.7.5-1Z"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>',
-    code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/>',
-    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
-    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    spark: '<path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Zm7 14 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
-    copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>',
-    server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
-    monitor: '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
-    card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
-    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
     close: '<path d="M5 5l14 14M19 5 5 19"/>'
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 }
 
 const button = (label, href, kind = 'primary', iconName = 'arrow') => href
-  ? `<a class="button button--${kind}" href="${esc(href)}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)} ${icon(iconName, 16)}</a>`
+  ? `<a class="button button--${kind}" href="${esc(href)}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}${iconName ? ` ${icon(iconName, 16)}` : ''}</a>`
   : '';
 const buttonRow = (...buttons) => {
   const content = buttons.filter(Boolean).join('');
@@ -91,12 +82,12 @@ function page({ title, description, content, currentPath = '', onHome = false, o
   const canonical = origin ? `${origin}${route(currentPath)}` : '';
   const metaUrl = canonical ? `<link rel="canonical" href="${esc(canonical)}"><meta property="og:url" content="${esc(canonical)}">` : '';
   const socialImage = `${origin}${asset(ogImage || projects[0].hero.desktop)}`;
-  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b19"><meta name="color-scheme" content="dark"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${metaUrl}<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Baldovino"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(socialImage)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(socialImage)}"><link rel="icon" type="image/svg+xml" href="${route('favicon.svg')}">${fonts}<link rel="stylesheet" href="${route('styles.css')}?v=${assetVersion}"><script>document.documentElement.classList.add('js')</script><script src="${route('main.js')}?v=${assetVersion}" defer></script></head><body><a class="skip-link" href="#main">Saltar al contenido</a>${header(onHome)}<main id="main">${content}</main>${footer()}</body></html>`;
+  return `<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b19"><meta name="color-scheme" content="dark"><title>${esc(title)}</title><meta name="description" content="${esc(description)}">${metaUrl}<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Baldovino"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(socialImage)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(socialImage)}"><link rel="icon" type="image/svg+xml" href="${route('favicon.svg')}">${fonts}<link rel="stylesheet" href="${route('styles.css')}?v=${assetVersion}"><script>document.documentElement.classList.add('js')</script><script src="${route('main.js')}?v=${assetVersion}" defer></script><script src="${route('tunnel.js')}?v=${assetVersion}" defer></script></head><body><a class="skip-link" href="#main">Saltar al contenido</a>${header(onHome)}<main id="main">${content}</main>${footer()}</body></html>`;
 }
 
 function finalCta(forCase = false) {
   const contactHref = forCase ? `${route()}#contacto` : '#contacto';
-  return `<section class="section final-cta${forCase ? ' case-final-cta' : ''}"><div class="shell final-cta__grid"><div class="final-cta__copy reveal"><p class="eyebrow">${forCase ? 'HABLEMOS DE TU IDEA' : 'DISPONIBLE PARA NUEVOS DESAFÍOS'}</p><h2>${forCase ? '¿Querés construir algo así?' : '¿Tenés una idea en mente?'}</h2><p>${forCase ? 'Estoy disponible para conversar sobre proyectos, colaboraciones y oportunidades laborales.' : 'Ya sea un proyecto, una colaboración o una oportunidad laboral, estoy listo para conversar.'}</p>${buttonRow(button('Contactame', contactHref), button('Ver mi LinkedIn', safeUrl(site.links.linkedin), 'outline'))}</div><div class="final-cta__art" aria-hidden="true"><div class="final-cta__orbit"></div><div class="final-cta__planet"><span>&lt;/&gt;</span></div></div></div></section>`;
+  return `<section class="section final-cta${forCase ? ' case-final-cta' : ''}"><div class="shell final-cta__grid"><div class="final-cta__copy reveal"><p class="eyebrow">${forCase ? 'HABLEMOS DE TU IDEA' : 'DISPONIBLE PARA NUEVOS DESAFÍOS'}</p><h2>${forCase ? '¿Querés construir algo así?' : '¿Tenés una idea en mente?'}</h2><p>${forCase ? 'Estoy disponible para conversar sobre proyectos, colaboraciones y oportunidades laborales.' : 'Ya sea un proyecto, una colaboración o una oportunidad laboral, estoy listo para conversar.'}</p>${buttonRow(button('Contactame', contactHref), button('Ver mi LinkedIn', safeUrl(site.links.linkedin), 'outline', null))}</div></div></section>`;
 }
 
 const eyebrow = (num, label) => `<p class="eyebrow"><span class="eyebrow__num">${num}</span>${esc(label)}</p>`;
@@ -128,15 +119,15 @@ function services() {
 }</code></pre></div>`;
   const flow = ['Descubrir', 'Comprar', 'Pagar', 'Seguir', 'Administrar']
     .map(step => `<li>${esc(step)}</li>`).join('');
-  const card = (cls, glyph, title, text, extra = '') => `<article class="bento-card ${cls} spotlight reveal"><span class="bento-card__icon" aria-hidden="true">${icon(glyph, 22)}</span><h3>${title}</h3><p>${text}</p>${extra}</article>`;
+  const card = (cls, title, text, extra = '') => `<article class="bento-card ${cls} spotlight reveal"><h3>${title}</h3><p>${text}</p>${extra}</article>`;
   return `<section class="section" id="servicios" aria-labelledby="servicios-title"><div class="shell">
     <header class="section-head reveal">${eyebrow('02', 'Qué hago')}<h2 id="servicios-title">De la base de datos<br>a la <em>experiencia.</em></h2><p class="section-head__lead">Construyo aplicaciones completas: lógica de negocio sólida, datos bien modelados e interfaces que se sienten simples.</p></header>
     <div class="bento">
-      ${card('bento-card--code', 'server', 'Backend con .NET', 'ASP.NET Core MVC, C# y arquitectura en capas para lógica de negocio clara, segura y fácil de mantener.', code)}
-      ${card('bento-card--db', 'database', 'Datos y persistencia', 'Modelado en SQL Server y acceso con Entity Framework Core, pensado para crecer.', tags(['SQL Server', 'EF Core', 'LINQ']))}
-      ${card('bento-card--front', 'monitor', 'Frontend responsive', 'Interfaces con Razor, JavaScript y Bootstrap que funcionan igual de bien en desktop y mobile.', tags(['Razor', 'JavaScript', 'Bootstrap 5']))}
-      ${card('bento-card--pay', 'card', 'Pagos e integraciones', 'Integración con Mercado Pago y servicios externos, con flujos de compra confiables.')}
-      ${card('bento-card--product', 'compass', 'Enfoque en producto', 'Pienso el recorrido completo del usuario, no solo pantallas sueltas.', `<ol class="flow" aria-label="Flujo de un e-commerce">${flow}</ol>`)}
+      ${card('bento-card--code', 'Backend con .NET', 'ASP.NET Core MVC, C# y arquitectura en capas para lógica de negocio clara, segura y fácil de mantener.', code)}
+      ${card('bento-card--db', 'Datos y persistencia', 'Modelado en SQL Server y acceso con Entity Framework Core, pensado para crecer.', tags(['SQL Server', 'EF Core', 'LINQ']))}
+      ${card('bento-card--front', 'Frontend responsive', 'Interfaces con Razor, JavaScript y Bootstrap que funcionan igual de bien en desktop y mobile.', tags(['Razor', 'JavaScript', 'Bootstrap 5']))}
+      ${card('bento-card--pay', 'Pagos e integraciones', 'Integración con Mercado Pago y servicios externos, con flujos de compra confiables.')}
+      ${card('bento-card--product', 'Enfoque en producto', 'Pienso el recorrido completo del usuario, no solo pantallas sueltas.', `<ol class="flow" aria-label="Flujo de un e-commerce">${flow}</ol>`)}
     </div>
   </div></section>`;
 }
@@ -158,23 +149,28 @@ function about() {
   </div></section>`;
 }
 
+// Logo de Gmail a color (la "M" con los cuatro colores de Google).
+const gmailIcon = '<svg width="26" height="20" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg>';
+
 function homeContact() {
   const email = site.links.email && /^mailto:[^\s]+$/i.test(site.links.email) ? site.links.email : null;
   const address = email ? email.replace(/^mailto:/i, '') : '';
+  // Gmail: en computadora abre la ventana de redactar con el destinatario cargado;
+  // en celulares main.js lo cambia por mailto: para que abra la app de correo.
+  const gmailCompose = email ? `https://mail.google.com/mail/?${new URLSearchParams({ view: 'cm', fs: '1', to: address, su: 'Contacto desde tu portfolio' })}` : null;
   const links = [
+    ['Gmail', 'Escribime un correo', gmailCompose, 'gmail'],
     ['WhatsApp', 'Hablemos directo', safeUrl(site.links.whatsapp), 'whatsapp'],
     ['LinkedIn', 'Perfil profesional', safeUrl(site.links.linkedin), 'linkedin'],
     ['GitHub', 'Código y proyectos', safeUrl(site.links.github), 'github'],
     ['Instagram', 'Seguime', safeUrl(site.links.instagram), 'instagram']
   ].filter(([, , href]) => href).map(([title, description, href, glyph]) =>
-    `<a class="contact-link contact-link--${glyph}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="contact-link__icon" aria-hidden="true">${icon(glyph, 20)}</span><span class="contact-link__label"><strong>${esc(title)}</strong><small>${esc(description)}</small></span>${icon('arrow', 16)}</a>`
+    `<a class="contact-link contact-link--${glyph}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"${glyph === 'gmail' ? ` data-mailto="${esc(email)}" aria-label="Gmail: escribirme a ${esc(address)}"` : ''}><span class="contact-link__icon" aria-hidden="true">${glyph === 'gmail' ? gmailIcon : icon(glyph, 20)}</span><span class="contact-link__label"><strong>${esc(title)}</strong><small>${esc(description)}</small></span>${icon('arrow', 16)}</a>`
   ).join('');
-  const emailBox = email ? `<div class="contact__email"><a href="${esc(email)}">${esc(address)}</a><button class="copy-btn" type="button" data-copy="${esc(address)}">${icon('copy', 16)}<span>Copiar</span></button></div>` : '';
   return `<section class="contact" id="contacto" aria-labelledby="contacto-title"><div class="contact__bg" aria-hidden="true"></div><div class="shell contact__inner reveal">
     ${eyebrow('04', 'Contacto')}
     <h2 class="contact__title" id="contacto-title">Hablemos.</h2>
     <p class="contact__lead">¿Tenés una idea, un proyecto o una oportunidad laboral? Estoy listo para conversar.</p>
-    ${emailBox}
     <div class="contact__links">${links}</div>
   </div></section>`;
 }
@@ -250,6 +246,7 @@ await mkdir(dist, { recursive: true });
 await cp(path.join(root, 'public'), dist, { recursive: true });
 await writeFile(path.join(dist, 'styles.css'), await readFile(path.join(root, 'src/styles.css')));
 await writeFile(path.join(dist, 'main.js'), await readFile(path.join(root, 'src/main.js')));
+await writeFile(path.join(dist, 'tunnel.js'), await readFile(path.join(root, 'src/tunnel.js')));
 await writeFile(path.join(dist, 'index.html'), home());
 for (const project of projects) {
   const folder = path.join(dist, 'projects', project.slug);
