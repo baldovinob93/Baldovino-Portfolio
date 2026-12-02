@@ -39,7 +39,7 @@ function icon(name, size = 18) {
 }
 
 const button = (label, href, kind = 'primary', iconName = 'arrow') => href
-  ? `<a class="button button--${kind}" href="${esc(href)}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}${iconName ? ` ${icon(iconName, 16)}` : ''}</a>`
+  ? `<a class="button button--${kind}" href="${esc(href)}"${href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)} ${icon(iconName, 16)}</a>`
   : '';
 const buttonRow = (...buttons) => {
   const content = buttons.filter(Boolean).join('');
@@ -87,7 +87,7 @@ function page({ title, description, content, currentPath = '', onHome = false, o
 
 function finalCta(forCase = false) {
   const contactHref = forCase ? `${route()}#contacto` : '#contacto';
-  return `<section class="section final-cta${forCase ? ' case-final-cta' : ''}"><div class="shell final-cta__grid"><div class="final-cta__copy reveal"><p class="eyebrow">${forCase ? 'HABLEMOS DE TU IDEA' : 'DISPONIBLE PARA NUEVOS DESAFÍOS'}</p><h2>${forCase ? '¿Querés construir algo así?' : '¿Tenés una idea en mente?'}</h2><p>${forCase ? 'Estoy disponible para conversar sobre proyectos, colaboraciones y oportunidades laborales.' : 'Ya sea un proyecto, una colaboración o una oportunidad laboral, estoy listo para conversar.'}</p>${buttonRow(button('Contactame', contactHref), button('Ver mi LinkedIn', safeUrl(site.links.linkedin), 'outline', null))}</div></div></section>`;
+  return `<section class="section final-cta${forCase ? ' case-final-cta' : ''}"><div class="shell final-cta__grid"><div class="final-cta__copy reveal"><p class="eyebrow">${forCase ? 'HABLEMOS DE TU IDEA' : 'DISPONIBLE PARA NUEVOS DESAFÍOS'}</p><h2>${forCase ? '¿Querés construir algo así?' : '¿Tenés una idea en mente?'}</h2><p>${forCase ? 'Estoy disponible para conversar sobre proyectos, colaboraciones y oportunidades laborales.' : 'Ya sea un proyecto, una colaboración o una oportunidad laboral, estoy listo para conversar.'}</p>${buttonRow(button('Contactame', contactHref), button('Ver mi LinkedIn', safeUrl(site.links.linkedin), 'outline'))}</div></div></section>`;
 }
 
 const eyebrow = (num, label) => `<p class="eyebrow"><span class="eyebrow__num">${num}</span>${esc(label)}</p>`;
@@ -102,7 +102,7 @@ function workCard(project) {
       <h3><a href="${projectUrl(project)}">${esc(project.name)}</a></h3>
       <p>${esc(project.cardSummary || project.summary)}</p>
       ${highlights ? `<ul class="work-card__highlights">${highlights}</ul>` : ''}
-      ${buttonRow(button('Ver caso de estudio', projectUrl(project)), button('Código', safeUrl(project.githubUrl), 'outline', 'github'))}
+      ${buttonRow(button('Ver Proyecto', projectUrl(project)), button('Código', safeUrl(project.githubUrl), 'outline', 'github'))}
     </div>
     <a class="work-card__media tilt" href="${projectUrl(project)}" tabindex="-1" aria-hidden="true"><span class="tilt__inner"><img src="${asset(image)}" alt="" loading="lazy" decoding="async"><span class="tilt__shine"></span></span></a>
   </article>`;
