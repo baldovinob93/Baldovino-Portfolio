@@ -71,12 +71,24 @@ node scripts/check.mjs
 ## Estructura principal
 
 ```text
-src/        Código y contenido del portfolio
-public/     Assets e imágenes públicas
-scripts/    Build, desarrollo y validaciones
-docs/       Recursos para documentación
-.github/    Workflow de GitHub Pages
+src/data/projects.mjs   Todo el contenido: datos personales, servicios, stack, trayectoria y proyectos
+src/templates/          Generadores de HTML (core, layout, home, case-study, not-found)
+src/styles/             CSS separado por tema; el build lo une en orden (prefijo numérico)
+src/main.js             Interacciones (menú, navegación, pestañas, visor de imágenes, video)
+src/tunnel.js           Marca de agua animada del fondo (canvas)
+public/                 Imágenes, video y favicon
+scripts/                Build, servidor de desarrollo y validaciones
+.github/                Workflow de GitHub Pages
 ```
+
+## Agregar contenido
+
+Todo se edita en `src/data/projects.mjs`. Las secciones sin datos no se publican:
+
+* **CV:** copiá el PDF a `public/cv/` y completá `site.links.cv` (por ejemplo `'/cv/brian-baldovino-cv.pdf'`). Aparece el botón "Descargar CV".
+* **Experiencia y formación:** sumá entradas a `timeline` con `type: 'experiencia'` o `'formacion'`.
+* **Tecnologías que estás aprendiendo:** completá `aprendiendo` en cada categoría de `stack`.
+* **Nuevo proyecto:** agregá un objeto a `projects` (el primero se muestra como destacado; `status` puede ser `'completo'` o `'en-desarrollo'`).
 
 ## Contacto
 

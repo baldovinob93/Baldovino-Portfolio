@@ -254,21 +254,6 @@ a.button:hover {
   border-color: #a8c9ff;
 }
 
-.text-link {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  color: #d7e5ff;
-  font-size: .88rem;
-  font-weight: 700;
-  border-bottom: 1px solid #619fff;
-  padding-bottom: 6px;
-}
-
-.text-link:hover {
-  color: white;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;

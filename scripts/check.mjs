@@ -18,7 +18,7 @@ const errors = [];
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
-  for (const [, attr, value] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
+  for (const [, attr, value] of html.matchAll(/\b(href|src|data-src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(value)) continue;
     if (value.startsWith('#')) {
       if (!ids.has(value.slice(1))) errors.push(`${page}: missing #${value.slice(1)}`);

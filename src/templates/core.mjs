@@ -79,7 +79,9 @@ export const tags = (items, label = 'Tecnologías') => `<ul class="tags" aria-la
 export const projectUrl = project => route(`projects/${project.slug}/`);
 
 // Video de fondo compartido por el hero de la home y el de los casos de estudio.
-export const heroMedia = () => `<div class="hero__media" aria-hidden="true"><video class="hero__video" src="${asset('/assets/hero/setup-animado.mp4')}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video><div class="hero__shade"></div></div>`;
+// El video se asigna desde main.js recién cuando terminó de cargar la página, para
+// no competir con el texto y los estilos (mejor tiempo de carga).
+export const heroMedia = () => `<div class="hero__media" aria-hidden="true"><video class="hero__video" data-src="${asset('/assets/hero/setup-animado.mp4')}" muted loop playsinline preload="none" disablepictureinpicture></video><div class="hero__shade"></div></div>`;
 
 // Encabezado de sección: número, etiqueta, título y bajada.
 export const sectionHead = ({ num, label, title, lead = '', id }) => `<header class="section-head reveal"><p class="eyebrow"><span class="eyebrow__num">${num}</span>${esc(label)}</p><h2${id ? ` id="${id}"` : ''}>${title}</h2>${lead ? `<p class="section-head__lead">${lead}</p>` : ''}</header>`;

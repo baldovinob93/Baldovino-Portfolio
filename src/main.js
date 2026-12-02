@@ -134,8 +134,17 @@ if (finePointer && !calm) {
 /* ---------- Video del hero: siempre en loop ---------- */
 const heroVideo = document.querySelector('.hero__video');
 if (heroVideo) {
-  const keepPlaying = () => { if (heroVideo.paused) heroVideo.play().catch(() => {}); };
-  keepPlaying();
+  const keepPlaying = () => { if (heroVideo.src && heroVideo.paused) heroVideo.play().catch(() => {}); };
+  // Se carga después del resto de la página para no demorar el primer render.
+  const startVideo = () => {
+    if (heroVideo.src) return;
+    heroVideo.src = heroVideo.dataset.src;
+    heroVideo.preload = 'auto';
+    heroVideo.addEventListener('canplay', () => heroVideo.classList.add('is-ready'), { once: true });
+    keepPlaying();
+  };
+  if (document.readyState === 'complete') startVideo();
+  else addEventListener('load', startVideo, { once: true });
   heroVideo.addEventListener('pause', keepPlaying);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) keepPlaying(); });
   ['pointerdown', 'touchstart', 'scroll'].forEach(type => addEventListener(type, keepPlaying, { once: true, passive: true }));
