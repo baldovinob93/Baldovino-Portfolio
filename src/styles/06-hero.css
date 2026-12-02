@@ -1,0 +1,237 @@
+/* ==========================================================
+   Home
+   ========================================================== */
+
+/* Hero: video a pantalla completa con el texto encima */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  /* --lift sube el bloque de texto sin mover los botones: suma el mismo espacio abajo del hero y arriba de los botones */
+  --lift: clamp(48px, 11vh, 120px);
+  padding: 120px 0 calc(110px + var(--lift));
+  overflow: hidden;
+  background: #030a18;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Capas de sombra: oscurece la izquierda (texto), arriba (header) y abajo (transición a la página) */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 9, 22, .62) 0%, rgba(3, 9, 22, .45) 28%, rgba(3, 9, 22, .16) 48%, transparent 64%),
+    linear-gradient(180deg, rgba(3, 9, 22, .7) 0%, transparent 18%, transparent 70%, #050b19 100%);
+}
+
+/* El texto del hero no usa el ancho centrado del sitio: va pegado al borde izquierdo */
+.shell.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: clamp(18px, 3.2vw, 56px);
+}
+
+.hero__copy {
+  max-width: 560px;
+}
+
+.hero__copy .eyebrow,
+.hero__title,
+.hero__lead {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55), 0 0 2px rgba(0, 0, 0, .35);
+}
+
+.status-dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green);
+  animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.hero__eyebrow {
+  color: rgba(124, 192, 255, .85);
+}
+
+/* Texto semitransparente para que el video se vea a través */
+.hero__title {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, .8);
+  font-size: clamp(2.9rem, 5.6vw, 5.6rem);
+  line-height: .97;
+  letter-spacing: -.05em;
+}
+
+.hero__title em {
+  opacity: .85;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 20px rgba(80, 110, 255, .35));
+}
+
+.hero__title .w {
+  display: inline-block;
+}
+
+.hero__lead {
+  max-width: 460px;
+  margin: 0;
+  color: rgba(235, 242, 252, .92);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+}
+
+.hero__copy .button-row {
+  gap: 12px;
+  margin-top: calc(32px + var(--lift));
+}
+
+/* Botones de vidrio semitransparente: dejan ver el video detrás */
+.hero__copy .button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: .88rem;
+  backdrop-filter: blur(10px);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.hero__copy .button--primary {
+  border-color: rgba(140, 193, 255, .45);
+  background: linear-gradient(123deg, rgba(39, 157, 255, .5) 0%, rgba(37, 90, 240, .45) 55%, rgba(81, 65, 213, .5) 100%);
+  box-shadow: 0 10px 30px rgba(37, 91, 233, .25), inset 0 1px rgba(255, 255, 255, .2);
+}
+
+.hero__copy .button--primary:hover {
+  background: linear-gradient(123deg, rgba(39, 157, 255, .8) 0%, rgba(37, 90, 240, .75) 55%, rgba(81, 65, 213, .8) 100%);
+}
+
+.hero__copy .button--outline {
+  border-color: rgba(200, 220, 255, .28);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .88);
+}
+
+.hero__copy .button--outline:hover {
+  border-color: rgba(200, 220, 255, .6);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+
+/* Hero de los casos de estudio: mismo video que la home, con textos más claros */
+.hero--case {
+  --lift: 0px;
+  min-height: min(100svh, 880px);
+}
+
+.hero--case .back-link {
+  display: inline-block;
+  margin-bottom: 26px;
+  color: #cfe3ff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
+}
+
+.hero--case .hero__eyebrow {
+  color: #a8d4ff;
+}
+
+.hero--case .hero__title {
+  color: #fff;
+  font-size: clamp(3rem, 6vw, 6rem);
+}
+
+.hero--case .hero__title span {
+  display: block;
+}
+
+.hero--case .hero__lead {
+  max-width: 520px;
+  color: rgba(242, 246, 255, .95);
+}
+
+.hero--case .hero__copy .button-row {
+  margin-top: 30px;
+}
+
+.hero--case .hero__copy .button--outline {
+  color: #fff;
+  border-color: rgba(200, 220, 255, .45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__title .w {
+    animation: word-in .9s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms + 120ms);
+  }
+
+  .js .hero__copy > :not(.hero__title) {
+    animation: fade-up .9s var(--ease-out) both;
+    animation-delay: .5s;
+  }
+
+  .js .hero__copy > .hero__eyebrow {
+    animation-delay: 0s;
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(.45em) rotateX(-40deg);
+      filter: blur(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+

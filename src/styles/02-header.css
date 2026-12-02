@@ -1,0 +1,344 @@
+/* ==========================================================
+   Header: barra de progreso, indicador de sección y menú móvil
+   ========================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 72px;
+  margin-bottom: -72px;
+  border-bottom: 1px solid rgba(132, 175, 245, .08);
+  background: linear-gradient(180deg, rgba(2, 8, 21, .55), rgba(2, 8, 21, .2));
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.site-header.is-scrolled,
+.site-header.menu-active {
+  border-bottom-color: rgba(132, 175, 245, .14);
+  background: rgba(3, 10, 26, .78);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Con el menú abierto el header no usa backdrop-filter: ese efecto haría que el
+   menú (position: fixed) se ubique respecto del header en vez de la pantalla. */
+.site-header.menu-active {
+  background: rgba(3, 8, 20, .97);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Progreso de lectura de la página */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--text-gradient);
+  box-shadow: 0 0 12px rgba(80, 130, 255, .7);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+/* Marca: rombo con degradado que gira levemente al pasar el mouse */
+.brand__mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--text-gradient);
+  box-shadow: 0 0 14px rgba(90, 120, 255, .65);
+  transform: rotate(45deg);
+  transition: transform .5s var(--ease-out);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(225deg);
+}
+
+/* Navegación de escritorio con indicador que se desliza a la sección activa */
+.desktop-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(140, 175, 240, .12);
+  border-radius: 999px;
+  background: rgba(6, 14, 32, .45);
+}
+
+.desktop-nav a {
+  position: relative;
+  z-index: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: #c8d5ec;
+  font-size: .84rem;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a[aria-current] {
+  color: #fff;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(46, 125, 255, .32), rgba(123, 92, 255, .28));
+  box-shadow: inset 0 0 0 1px rgba(140, 180, 255, .28), 0 0 18px rgba(60, 110, 255, .25);
+  opacity: var(--o, 0);
+  transform: translateX(var(--x, 0));
+  transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity .3s ease;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #e3ecfb;
+  transition: color .2s ease, background .2s ease;
+}
+
+.icon-link:hover {
+  color: #fff;
+  background: rgba(60, 110, 220, .18);
+}
+
+.button--header {
+  min-height: 40px;
+  margin-left: 6px;
+  padding-inline: 18px;
+  border-color: rgba(110, 140, 255, .6);
+  background: linear-gradient(100deg, rgba(24, 69, 171, .3), rgba(48, 74, 226, .7));
+  box-shadow: 0 0 22px rgba(55, 95, 255, .25);
+  color: #fff;
+  font-size: .8rem;
+}
+
+/* Botón fantasma (para acciones terciarias como "Descargar CV") */
+.button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: #dbe6fa;
+  text-decoration: underline;
+  text-decoration-color: rgba(150, 180, 240, .45);
+  text-underline-offset: 5px;
+}
+
+.button--ghost:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+/* Botón de menú (solo en pantallas chicas): las barras se convierten en una X */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  justify-self: end;
+  padding: 0;
+  border: 1px solid rgba(115, 159, 229, .3);
+  border-radius: 12px;
+  background: rgba(9, 21, 40, .6);
+  cursor: pointer;
+}
+
+.menu-toggle__bars,
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  display: block;
+  width: 18px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform .35s var(--ease-out), opacity .2s ease;
+}
+
+.menu-toggle__bars {
+  position: relative;
+}
+
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-toggle__bars::before {
+  transform: translateY(-6px);
+}
+
+.menu-toggle__bars::after {
+  transform: translateY(6px);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after {
+  transform: rotate(-45deg);
+}
+
+/* Menú móvil a pantalla completa */
+.mobile-menu {
+  position: fixed;
+  inset: 72px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px 24px max(28px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 80% 0%, rgba(47, 99, 255, .22), transparent 55%), rgba(3, 8, 20, .97);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu nav {
+  display: grid;
+}
+
+.mobile-menu nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(140, 175, 240, .1);
+  color: #eef3fc;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.mobile-menu nav a span {
+  color: var(--blue);
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.mobile-menu nav a[aria-current] {
+  color: #fff;
+}
+
+.mobile-menu nav a[aria-current] span {
+  color: var(--green);
+}
+
+.mobile-menu__footer {
+  display: grid;
+  gap: 18px;
+}
+
+.mobile-menu__footer .button {
+  width: 100%;
+}
+
+.mobile-menu__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mobile-menu__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(140, 175, 240, .18);
+  border-radius: 999px;
+  color: #dce6f8;
+  font-size: .86rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) nav a {
+    animation: menu-in .5s var(--ease-out) both;
+  }
+
+  .mobile-menu nav a:nth-child(2) { animation-delay: .04s; }
+  .mobile-menu nav a:nth-child(3) { animation-delay: .08s; }
+  .mobile-menu nav a:nth-child(4) { animation-delay: .12s; }
+  .mobile-menu nav a:nth-child(5) { animation-delay: .16s; }
+  .mobile-menu nav a:nth-child(6) { animation-delay: .2s; }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@media (max-width: 1080px) {
+  .desktop-nav a {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .desktop-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+}

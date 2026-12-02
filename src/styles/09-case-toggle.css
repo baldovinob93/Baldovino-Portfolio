@@ -1,0 +1,305 @@
+/* Caso de estudio: etapas desplegables */
+
+/* Ángulo animable para el borde degradado que gira */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Contenedor: cerrado muestra una vista previa difuminada de la etapa siguiente */
+.js .case-more {
+  --peek: 240px;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  transition: height .9s cubic-bezier(.22, .8, .2, 1);
+}
+
+.js .case-more:not(.is-open) {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+}
+
+.js .case-more:not(.is-open) .case-more__inner {
+  filter: blur(3px) saturate(.8);
+  transform: scale(.985);
+  transform-origin: top center;
+}
+
+.case-more__inner {
+  transition: filter .7s ease, transform .9s var(--ease-out);
+}
+
+/* Barrido de luz que recorre el contenido mientras se despliega */
+.case-more.is-opening::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 320px;
+  background: linear-gradient(180deg, transparent, rgba(70, 130, 255, .16) 45%, rgba(155, 107, 255, .12) 55%, transparent);
+  pointer-events: none;
+  animation: case-sweep 1.1s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+@keyframes case-sweep {
+  from {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+/* Las primeras etapas entran escalonadas: suben, se enfocan y aparecen */
+.case-more.is-opening .case-section {
+  animation: case-in .9s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+
+.case-more.is-opening .case-media {
+  animation: case-media-in 1.1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 260ms);
+}
+
+@keyframes case-in {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes case-media-in {
+  from {
+    clip-path: inset(-30% -30% 100% -30%);
+    transform: perspective(1200px) rotateX(12deg) translateY(24px);
+  }
+
+  to {
+    clip-path: inset(-30%);
+    transform: none;
+  }
+}
+
+/* Fila del botón */
+.case-toggle-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  transition: opacity .35s ease, transform .35s var(--ease-out);
+}
+
+.case-toggle-row--start {
+  margin-top: -96px;
+  padding-bottom: 56px;
+}
+
+.case-toggle-row--start.is-gone {
+  opacity: 0;
+  transform: translateY(14px) scale(.94);
+  pointer-events: none;
+}
+
+.case-toggle-row--end {
+  padding-block: 12px 64px;
+}
+
+/* Botón: píldora de vidrio con borde degradado que gira */
+.case-toggle {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: 9px 9px 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 24px 60px rgba(20, 60, 190, .35);
+  transition: transform .3s var(--ease-out), box-shadow .3s ease;
+}
+
+.case-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin), #2ea1ff, #7b5cff, #38d6ff, #1d4ed8, #2ea1ff);
+  animation: toggle-spin 4s linear infinite;
+}
+
+.case-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(16, 32, 68, .96), rgba(6, 12, 28, .97));
+}
+
+@keyframes toggle-spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+.case-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 30px 70px rgba(40, 90, 255, .45);
+}
+
+.case-toggle:focus-visible {
+  outline-offset: 6px;
+}
+
+/* Pila de números de las etapas que vienen */
+.case-toggle__stack {
+  display: flex;
+  padding-left: 4px;
+}
+
+.case-toggle__stack span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border: 2px solid #0a1630;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1b3a7a, #2a2470);
+  color: #cfe0ff;
+  font-family: var(--font-display);
+  font-size: .72rem;
+  font-weight: 700;
+  transition: transform .3s var(--ease-out);
+}
+
+.case-toggle__stack span:first-child {
+  margin-left: 0;
+}
+
+.case-toggle__stack span:last-child {
+  background: linear-gradient(145deg, #2e7dff, #6a4cff);
+  color: #fff;
+}
+
+.case-toggle:hover .case-toggle__stack span {
+  transform: translateY(-3px);
+}
+
+.case-toggle:hover .case-toggle__stack span:nth-child(2) { transition-delay: .04s; }
+.case-toggle:hover .case-toggle__stack span:nth-child(3) { transition-delay: .08s; }
+.case-toggle:hover .case-toggle__stack span:nth-child(4) { transition-delay: .12s; }
+
+.case-toggle__text {
+  min-width: 0;
+}
+
+.case-toggle__text strong,
+.case-toggle__text small {
+  display: block;
+}
+
+.case-toggle__text strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.case-toggle__text small {
+  overflow: hidden;
+  color: #9fb4d6;
+  font-size: .78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-toggle__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 8px 24px rgba(50, 110, 255, .45), inset 0 1px rgba(255, 255, 255, .3);
+}
+
+.case-toggle--expand .case-toggle__icon svg {
+  animation: toggle-nudge 1.8s ease-in-out infinite;
+}
+
+.case-toggle--collapse {
+  padding-left: 24px;
+}
+
+.case-toggle--collapse .case-toggle__icon svg {
+  transform: rotate(180deg);
+}
+
+@keyframes toggle-nudge {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* Sin JS no hay botones: todo el contenido queda visible */
+html:not(.js) .case-toggle-row {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .js .case-more {
+    --peek: 200px;
+  }
+
+  .case-toggle-row--start {
+    margin-top: -80px;
+    padding-bottom: 40px;
+  }
+
+  .case-toggle {
+    gap: 12px;
+  }
+
+  .case-toggle__stack span {
+    width: 30px;
+    height: 30px;
+    margin-left: -9px;
+    font-size: .64rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .case-toggle__stack {
+    display: none;
+  }
+
+  .case-toggle--expand {
+    padding-left: 22px;
+  }
+}
+

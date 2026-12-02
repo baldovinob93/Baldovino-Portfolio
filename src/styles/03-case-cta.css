@@ -1,0 +1,43 @@
+/* Final invitation */
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  min-height: 345px;
+  padding: 0;
+  border-top: 1px solid rgba(86, 148, 240, .2);
+  background: radial-gradient(ellipse at 84% 64%, rgba(28, 94, 200, .3), transparent 38%), linear-gradient(110deg, rgba(6, 21, 40, .3), rgba(6, 21, 45, .3) 65%, rgba(4, 13, 28, .3));
+}
+
+.final-cta .shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: inherit;
+}
+
+.final-cta__copy {
+  position: relative;
+  z-index: 2;
+  padding-block: 55px;
+}
+
+.final-cta__copy h2 {
+  max-width: 750px;
+  margin: 0 0 15px;
+  font-size: clamp(2.6rem, 4.2vw, 4.6rem);
+}
+
+.final-cta__copy p:not(.eyebrow) {
+  max-width: 620px;
+  margin-bottom: 0;
+}
+
+.final-cta__copy .button-row {
+  margin-top: 25px;
+}
+
+.case-final-cta {
+  min-height: 315px;
+}
+

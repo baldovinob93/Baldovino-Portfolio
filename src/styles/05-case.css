@@ -1,0 +1,159 @@
+/* Case study */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 40px;
+  color: #9ac6ff;
+  font-size: .85rem;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+.case-section {
+  scroll-margin-top: 165px;
+  padding: clamp(64px, 6.75vw, 108px) 0;
+  border-bottom: 1px solid rgba(103, 152, 227, .11);
+  background: radial-gradient(ellipse at 80% 50%, rgba(17, 62, 130, .14), transparent 45%);
+}
+
+.case-section:nth-of-type(even) {
+  background: radial-gradient(ellipse at 10% 50%, rgba(17, 62, 130, .17), transparent 43%), rgba(6, 16, 32, .55);
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: .72fr 1.28fr;
+  align-items: center;
+  gap: clamp(28px, 3.8vw, 60px);
+}
+
+.case-section--reverse .case-grid {
+  grid-template-columns: 1.28fr .72fr;
+}
+
+.case-section--reverse .case-copy {
+  order: 2;
+}
+
+.case-section--reverse .case-media {
+  order: 1;
+}
+
+.case-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.case-number {
+  display: block;
+  margin-bottom: -4px;
+  color: rgba(66, 118, 255, .25);
+  font: 800 clamp(5rem, 9vw, 10rem)/.9 system-ui;
+  letter-spacing: -.08em;
+}
+
+.case-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.case-copy h2 {
+  max-width: 550px;
+  margin-bottom: 18px;
+}
+
+.case-copy p:not(.eyebrow) {
+  max-width: 540px;
+  margin-bottom: 0;
+  font-size: 1.02rem;
+}
+
+.case-media {
+  position: relative;
+  min-width: 0;
+  padding: 12px 0;
+}
+
+.case-screen {
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid rgba(100, 157, 240, .58);
+  border-radius: 15px;
+  background: #071222;
+  box-shadow: var(--shadow), 0 0 30px rgba(39, 120, 240, .13);
+}
+
+.case-screen img {
+  width: 100%;
+  border-radius: 7px;
+}
+
+.case-media--duo {
+  padding-right: 11%;
+}
+
+.case-media--duo .case-phone {
+  position: absolute;
+  width: 22%;
+  right: 0;
+  bottom: -10%;
+  transform: rotate(4deg);
+}
+
+.case-phone {
+  width: min(36%, 260px);
+  overflow: hidden;
+  position: relative;
+  margin-inline: auto;
+  padding: 6px;
+  border: 2px solid #7babeb;
+  border-radius: 23px;
+  background: #030813;
+  box-shadow: 0 18px 46px rgba(0,0,0,.58), 0 0 28px rgba(42, 118, 248, .24);
+}
+
+.case-phone img {
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+
+.case-phone__notch {
+  position: absolute;
+  top: 5px;
+  left: 32%;
+  z-index: 1;
+  width: 36%;
+  height: 9px;
+  border-radius: 0 0 7px 7px;
+  background: #02040a;
+}
+
+.case-media--phone-only .case-phone {
+  width: min(50%, 275px);
+}
+
+.case-section--closing {
+  background: radial-gradient(ellipse at center, rgba(25, 75, 153, .25), transparent 64%), rgba(5, 13, 30, .55);
+}
+
+.case-section--closing .case-grid {
+  display: block;
+  max-width: 920px;
+  text-align: center;
+}
+
+.case-section--closing .case-copy p {
+  margin-inline: auto;
+}
+
+.case-section--closing .case-copy h2 {
+  margin-inline: auto;
+}
+
+.case-section--closing .eyebrow,
+.case-section--closing .tags, .case-section--closing .button-row {
+  justify-content: center;
+}
+

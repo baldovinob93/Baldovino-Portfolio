@@ -1,0 +1,51 @@
+/* Pantallas verticales (celulares y tablets en vertical): el video se muestra
+   completo, de borde a borde, debajo del header, y el texto va debajo. */
+@media (orientation: portrait) and (max-width: 980px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 66px 0 72px;
+  }
+
+  /* Brillo de ambiente que continúa los colores del video */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 44% -20% auto;
+    z-index: -2;
+    height: 56%;
+    background: radial-gradient(ellipse at center, rgba(47, 99, 255, .28), rgba(123, 92, 255, .12) 45%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero__video {
+    object-position: center;
+  }
+
+  /* Solo un fundido abajo para unir el video con el texto */
+  .hero__shade {
+    background: linear-gradient(180deg, transparent 50%, rgba(3, 10, 24, .75) 80%, #030a18 96%);
+  }
+
+  .hero__inner {
+    margin-top: 28px;
+  }
+
+  .hero__title {
+    color: rgba(255, 255, 255, .92);
+  }
+
+  .hero__lead {
+    color: rgba(227, 235, 250, .82);
+  }
+}
+
