@@ -75,9 +75,12 @@ body.menu-open {
   overflow: hidden;
 }
 
+/* height: auto mantiene la proporción aunque la etiqueta tenga width/height
+   (los atributos solo reservan el espacio para que la página no salte al cargar). */
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
