@@ -18,9 +18,7 @@ function hero() {
           ${buttonRow(button('Ver proyectos', '#proyectos'), button('Contactame', '#contacto', 'outline'), cvButton())}
           <ul class="hero__stack" aria-label="Tecnologías principales">${stackLine.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
         </div>
-      </div>
-      <a class="hero__scroll" href="#proyectos" aria-label="Bajar a proyectos"><span aria-hidden="true"></span></a>
-    </section>`;
+      </div>    </section>`;
 }
 
 // Proyecto principal: composición grande con métricas reales.

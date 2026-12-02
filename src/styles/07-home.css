@@ -18,7 +18,7 @@
   font-size: 1.08rem;
 }
 
-/* ---------- Hero: tecnologías y flecha para bajar ---------- */
+/* ---------- Hero: tecnologías ---------- */
 .hero__stack {
   display: flex;
   flex-wrap: wrap;
@@ -44,40 +44,6 @@
   height: 3px;
   border-radius: 50%;
   background: rgba(124, 192, 255, .7);
-}
-
-.hero__scroll {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: start center;
-  width: 26px;
-  height: 42px;
-  padding-top: 8px;
-  border: 1.5px solid rgba(210, 225, 255, .45);
-  border-radius: 14px;
-  transform: translateX(-50%);
-}
-
-.hero__scroll span {
-  width: 3px;
-  height: 8px;
-  border-radius: 2px;
-  background: #fff;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero__scroll span {
-    animation: scroll-dot 1.8s ease-in-out infinite;
-  }
-
-  @keyframes scroll-dot {
-    0% { opacity: 0; transform: translateY(-2px); }
-    30% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(14px); }
-  }
 }
 
 /* ---------- Etiquetas de estado de proyecto ---------- */
@@ -1046,10 +1012,6 @@ html:not(.js) .stack__panel + .stack__panel {
 
   .service__aside {
     grid-column: auto;
-  }
-
-  .hero__scroll {
-    display: none;
   }
 
   .timeline::before {
