@@ -111,26 +111,6 @@ if (finePointer) {
   }));
 }
 
-/* ---------- Inclinación 3D del proyecto destacado ---------- */
-if (finePointer && !calm) {
-  document.querySelectorAll('.tilt').forEach(element => {
-    element.addEventListener('pointermove', event => {
-      const box = element.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width;
-      const y = (event.clientY - box.top) / box.height;
-      element.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
-      element.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
-      element.style.setProperty('--sx', `${x * 100}%`);
-      element.style.setProperty('--sy', `${y * 100}%`);
-      element.classList.add('is-tilting');
-    });
-    element.addEventListener('pointerleave', () => {
-      ['--rx', '--ry'].forEach(prop => element.style.removeProperty(prop));
-      element.classList.remove('is-tilting');
-    });
-  });
-}
-
 /* ---------- Video del hero: siempre en loop ---------- */
 const heroVideo = document.querySelector('.hero__video');
 if (heroVideo) {

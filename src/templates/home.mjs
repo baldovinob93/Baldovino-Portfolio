@@ -28,9 +28,6 @@ function featureProject(project) {
   const metrics = (project.metrics || []).map(([value, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
   const highlights = (project.highlights || []).map(item => `<li>${icon('check', 16)}${esc(item)}</li>`).join('');
   return `<article class="feature reveal" data-status="${project.status}">
-        <a class="feature__stage tilt" href="${projectUrl(project)}" tabindex="-1" aria-hidden="true">
-          <span class="feature__frame">${image(project.cardImage || project.hero.desktop, '')}<span class="tilt__shine"></span></span>
-        </a>
         <div class="feature__body">
           <div class="feature__intro">
             <p class="feature__meta"><span class="status status--${project.status}">${statusLabel[project.status] || 'Proyecto'}</span><span>${esc(project.category)} · ${esc(project.year)}</span></p>
